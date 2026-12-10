@@ -1,0 +1,34 @@
+name: Update All D1 WBB NET Data
+
+on:
+  schedule:
+    - cron: "15 15 * * *" # 7:15 AM PST / 8:15 AM PDT daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-net:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas lxml html5lib beautifulsoup4 requests
+
+      - name: Fetch All D1 NCAA NET & Schedules
+        run: python scripts/fetch_all_net.py
+
+      - name: Commit updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Update all D1 WBB NET ratings"
+          git push
