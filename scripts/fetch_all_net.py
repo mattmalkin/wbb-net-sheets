@@ -167,7 +167,10 @@ NCAA_TO_ESPN_ALIASES = {
 }
 
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "Mozilla/5.0 (compatible; WBBNetSheetsBot/1.0)"})
+SESSION.headers.update({
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+})
 
 
 def normalize_name(name: str) -> str:
